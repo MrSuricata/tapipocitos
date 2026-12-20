@@ -1,167 +1,97 @@
-import { Armchair, Phone, Envelope, MapPin, WhatsappLogo, InstagramLogo, FacebookLogo } from '@phosphor-icons/react'
+import { ArrowUpRight, Envelope, FacebookLogo, InstagramLogo, MapPin, Phone, WhatsappLogo } from '@phosphor-icons/react'
+import { TALLER, whatsapp } from '@/lib/taller'
 
 interface FooterProps {
   onNavigate?: (view: string) => void
 }
 
-/* Link del footer que navega entre vistas de la SPA (los href="#" no navegan). */
-function FooterNavLink({
-  view,
-  label,
-  onNavigate,
-}: {
-  view: string
-  label: string
-  onNavigate?: (view: string) => void
-}) {
-  return (
-    <button
-      onClick={() => onNavigate?.(view)}
-      className="opacity-75 hover:opacity-100 hover:text-amber-300 transition-all text-left"
-    >
-      {label}
-    </button>
-  )
-}
+const NAV = [
+  ['home', 'Inicio'],
+  ['about', 'Nosotros'],
+  ['services', 'Servicios'],
+  ['products', 'Productos'],
+  ['gallery', 'Trabajos'],
+  ['contact', 'Contacto'],
+] as const
 
-function StitchBorder() {
-  return (
-    <svg
-      className="w-full h-4"
-      viewBox="0 0 1200 16"
-      preserveAspectRatio="none"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Stitch pattern - diagonal crosses repeating */}
-      {Array.from({ length: 40 }).map((_, i) => {
-        const x = i * 30 + 5
-        return (
-          <g key={i} opacity="0.5">
-            <line x1={x} y1={3} x2={x + 12} y2={13} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <line x1={x + 12} y1={3} x2={x} y2={13} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </g>
-        )
-      })}
-      {/* Thread line running through */}
-      <line x1="0" y1="8" x2="1200" y2="8" stroke="currentColor" strokeWidth="0.5" opacity="0.25" strokeDasharray="4 6" />
-    </svg>
-  )
-}
+const LINK = 'inline-flex min-h-9 max-w-full items-center gap-2.5 py-1 text-left leading-relaxed transition-colors hover:text-[#f6c590] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#efc08d]'
+const HEADING = 'mb-3 text-xs font-medium uppercase tracking-[.2em] text-[#e8b380]'
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer style={{ backgroundColor: '#2C1810' }}>
-      {/* Decorative stitch border */}
-      <div className="text-amber-700/60">
-        <StitchBorder />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 py-12 text-amber-50">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand column */}
-          <div className="md:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <Armchair size={32} weight="duotone" className="text-amber-300" />
-              <div>
-                <h3 className="text-xl font-bold">TAPIPOCITOS</h3>
-                <p className="text-xs opacity-80">Tapiceria Familiar</p>
-              </div>
-            </div>
-
-            {/* Founding year badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-900/50 border border-amber-700/40 mb-4">
-              <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-              <span className="text-xs font-semibold text-amber-200 tracking-wide">Desde 1975</span>
-            </div>
-
-            <p className="text-sm opacity-75 leading-relaxed">
-              Tapiceria artesanal uruguaya de generacion en generacion
+    <footer className="border-t-2 border-[#c97a40] bg-[#1a0f08] pt-2 text-[#f5f0eb]">
+      <div aria-hidden="true" className="border-t border-dashed border-[#e8b380]/50" />
+      <div className="mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-8 lg:pt-16">
+        <div className="grid gap-x-8 gap-y-9 text-[15px] sm:grid-cols-2 lg:grid-cols-[1.25fr_.75fr_1fr_1fr]">
+          <div>
+            <img
+              src="/marca/logo-horizontal-crema.png"
+              alt="Tapipocitos, tapicería familiar desde 1975"
+              width={920}
+              height={255}
+              loading="lazy"
+              className="-mt-5 -ml-5 h-auto w-full max-w-[280px]"
+            />
+            <p className="mb-4 max-w-[29ch] leading-relaxed text-[#e4d6c7]">
+              Retapizados, restauraciones y muebles a medida en Montevideo.
             </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <a href={TALLER.instagram} target="_blank" rel="noopener noreferrer" className={LINK}>
+                <InstagramLogo size={21} aria-hidden="true" />
+                Instagram
+              </a>
+              <a href={TALLER.facebook} target="_blank" rel="noopener noreferrer" className={LINK}>
+                <FacebookLogo size={21} aria-hidden="true" />
+                Facebook
+              </a>
+            </div>
           </div>
-
-          {/* Services column */}
-          <div>
-            <h4 className="font-semibold mb-4 text-amber-200">Servicios</h4>
-            <ul className="space-y-2 text-sm">
-              <li><FooterNavLink view="services" label="Retapizados" onNavigate={onNavigate} /></li>
-              <li><FooterNavLink view="services" label="Restauraciones" onNavigate={onNavigate} /></li>
-              <li><FooterNavLink view="services" label="Muebles a Medida" onNavigate={onNavigate} /></li>
-              <li><FooterNavLink view="services" label="Proyectos Comerciales" onNavigate={onNavigate} /></li>
+          <nav aria-label="Navegación del pie de página">
+            <p className={HEADING}>Explorá</p>
+            <ul className="grid grid-cols-2 gap-x-3 sm:grid-cols-1">
+              {NAV.map(([view, label]) => (
+                <li key={view}>
+                  <button type="button" onClick={() => onNavigate?.(view)} className={LINK}>
+                    {label}
+                  </button>
+                </li>
+              ))}
             </ul>
+          </nav>
+          <div className="min-w-0">
+            <p className={HEADING}>Contacto</p>
+            <address className="flex flex-col items-start not-italic">
+              <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className={LINK}>
+                <WhatsappLogo size={20} aria-hidden="true" className="shrink-0 text-[#e8b380]" />
+                WhatsApp
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a href={`tel:${TALLER.internacional}`} className={LINK}>
+                <Phone size={19} aria-hidden="true" className="shrink-0 text-[#e8b380]" />
+                <span><span className="sr-only">Llamar al </span>{TALLER.telefono}</span>
+              </a>
+              <a href={`mailto:${TALLER.email}`} className={LINK}>
+                <Envelope size={19} aria-hidden="true" className="shrink-0 text-[#e8b380]" />
+                <span className="break-all">{TALLER.email}</span>
+              </a>
+            </address>
           </div>
-
-          {/* Quick links column */}
           <div>
-            <h4 className="font-semibold mb-4 text-amber-200">Enlaces</h4>
-            <ul className="space-y-2 text-sm">
-              <li><FooterNavLink view="home" label="Inicio" onNavigate={onNavigate} /></li>
-              <li><FooterNavLink view="gallery" label="Trabajos" onNavigate={onNavigate} /></li>
-              <li><FooterNavLink view="products" label="Productos" onNavigate={onNavigate} /></li>
-              <li><FooterNavLink view="about" label="Nosotros" onNavigate={onNavigate} /></li>
-              <li><FooterNavLink view="contact" label="Contacto" onNavigate={onNavigate} /></li>
-            </ul>
-          </div>
-
-          {/* Contact column */}
-          <div>
-            <h4 className="font-semibold mb-4 text-amber-200">Contacto</h4>
-            <ul className="space-y-3 text-sm">
-              {/* WhatsApp quick link - primary */}
-              <li>
-                <a
-                  href="https://wa.me/59899251310?text=Hola%20TAPIPOCITOS!%20Quiero%20consultar%20por%20un%20trabajo%20de%20tapiceria."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 opacity-90 hover:opacity-100 transition-all group"
-                >
-                  <WhatsappLogo size={20} weight="fill" className="text-green-400 group-hover:scale-110 transition-transform" />
-                  <span className="hover:text-green-300 transition-colors">+598 99 251 310</span>
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone size={18} weight="duotone" className="text-amber-400/70" />
-                <span className="opacity-75">+598 99 251 310</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Envelope size={18} weight="duotone" className="text-amber-400/70" />
-                <span className="opacity-75">tapipocitos@gmail.com</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin size={18} weight="duotone" className="text-amber-400/70" />
-                <a href="https://www.google.com/maps/search/Pedro+Cosio+2430+Montevideo" target="_blank" rel="noopener noreferrer" className="opacity-75 hover:opacity-100 transition-opacity">Pedro Cosio 2430, Montevideo</a>
-              </li>
-              <li className="flex items-center gap-3 pt-2">
-                <a href="https://www.instagram.com/tapipocitos/" target="_blank" rel="noopener noreferrer" className="opacity-75 hover:opacity-100 transition-opacity hover:text-pink-400">
-                  <InstagramLogo size={22} weight="fill" />
-                </a>
-                <a href="https://www.facebook.com/tapipocitos" target="_blank" rel="noopener noreferrer" className="opacity-75 hover:opacity-100 transition-opacity hover:text-blue-400">
-                  <FacebookLogo size={22} weight="fill" />
-                </a>
-              </li>
-            </ul>
+            <p className={HEADING}>El taller</p>
+            <a href={TALLER.mapa} target="_blank" rel="noopener noreferrer" className={LINK}>
+              <MapPin size={20} aria-hidden="true" className="mt-0.5 shrink-0 self-start text-[#e8b380]" />
+              <span>
+                {TALLER.direccion}<br />
+                {TALLER.ciudad}, {TALLER.pais}
+                <span className="sr-only"> (abrir en Google Maps)</span>
+              </span>
+            </a>
+            <p className="mt-3 text-sm leading-relaxed text-[#e4d6c7]">{TALLER.horario}</p>
           </div>
         </div>
-
-        {/* Bottom bar */}
-        <div className="border-t border-amber-800/50 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4 flex-wrap justify-center">
-            <p className="text-sm opacity-60">
-              &copy; {new Date().getFullYear()} TAPIPOCITOS. Todos los derechos reservados.
-            </p>
-            {/* Acceso discreto al panel: necesario en la PWA instalada (sin barra de direcciones).
-                Va a la izquierda para que el FAB de WhatsApp no lo tape. */}
-            <a
-              href="/admin"
-              className="text-xs opacity-30 hover:opacity-80 transition-opacity underline-offset-2 hover:underline"
-            >
-              Admin
-            </a>
-          </div>
-          <p className="text-xs opacity-40 italic">
-            Hecho con dedicacion en Montevideo, Uruguay
-          </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#f5f0eb]/20 pt-5 pr-16 text-xs text-[#d6c3b2]">
+          <a href="/admin" className={LINK}>Admin</a>
+          <p>&copy; {new Date().getFullYear()} Tapipocitos. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

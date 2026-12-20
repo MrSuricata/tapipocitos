@@ -1,21 +1,18 @@
-import { useState, useEffect, lazy, Suspense, startTransition } from 'react'
+import { useState, useEffect, useLayoutEffect, lazy, Suspense, startTransition, type ComponentProps } from 'react'
 import { Toaster } from '@/components/ui/sonner'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { Hero } from '@/components/Hero'
 import { Services } from '@/components/Services'
 import { About } from '@/components/About'
-import { Catalogo } from '@/components/Catalogo'
+import { Catalogo, galleryHref } from '@/components/Catalogo'
 import { TemporadaExterior } from '@/components/TemporadaExterior'
 import { Products } from '@/components/Products'
 import { Contact } from '@/components/Contact'
-import { PhotoShowcase } from '@/components/PhotoShowcase'
-import { Marquee } from '@/components/Marquee'
 import { TrabajosDestacados } from '@/components/TrabajosDestacados'
 import { Testimonials } from '@/components/Testimonials'
 import { Faq } from '@/components/Faq'
 import { ScrollProgress } from '@/components/ScrollProgress'
-import { WhatsAppFab } from '@/components/WhatsAppFab'
 // Admin is code-split: visitors never download it.
 const AdminLogin = lazy(() => import('@/components/admin/AdminLogin').then((m) => ({ default: m.AdminLogin })))
 const AdminLayout = lazy(() => import('@/components/admin/AdminLayout').then((m) => ({ default: m.AdminLayout })))
@@ -34,42 +31,95 @@ import { toast } from 'sonner'
 type View = 'home' | 'about' | 'services' | 'products' | 'gallery' | 'contact' | 'admin'
 type AdminView = 'dashboard' | 'products' | 'projects' | 'testimonials' | 'leads' | 'agenda' | 'invoice' | 'settings'
 
+const publicPaths = {
+  home: 'inicio',
+  about: 'nosotros',
+  services: 'servicios',
+  products: 'productos',
+  gallery: 'trabajos',
+  contact: 'contacto',
+} as const
+
+type Route = {
+  view: View
+  filter?: string
+  projectId?: string
+  contactData?: ComponentProps<typeof Contact>['prefilledData']
+  scrollY?: number
+}
+
+function readRoute(): Route {
+  const { hash, pathname } = window.location
+  if (hash === '#admin' || pathname.replace(/\/+$/, '') === '/admin') return { view: 'admin' }
+
+  const [path, query] = hash.slice(1).split('?')
+  const [name, id] = path.split('/')
+  const view = (Object.keys(publicPaths) as Array<keyof typeof publicPaths>)
+    .find((key) => publicPaths[key] === name) ?? 'home'
+  const route: Route = { view, scrollY: window.history.state?.scrollY }
+  if (view === 'gallery') {
+    route.filter = new URLSearchParams(query).get('tipo') || undefined
+    if (id) {
+      try {
+        route.projectId = decodeURIComponent(id)
+      } catch {
+        // Un enlace mal codificado también debe dejar accesible el índice.
+        route.projectId = id
+      }
+    }
+  }
+  if (view === 'contact') route.contactData = window.history.state?.contactData
+  return route
+}
+
 function App() {
-  const [currentView, setCurrentView] = useState<View>('home')
+  const [route, setRoute] = useState<Route>(readRoute)
+  const { view: currentView, contactData } = route
   // La agenda es la pantalla de entrada del admin: el día organizado de una.
   const [adminView, setAdminView] = useState<AdminView>('agenda')
-  const [galleryFilter, setGalleryFilter] = useState<string | undefined>()
-  const [contactData, setContactData] = useState<any>()
   const { login, logout, isAuthenticated } = useAuth()
 
   const handleNavigation = (view: string, data?: any) => {
-    // startTransition: React mantiene la vista actual montada mientras
-    // prepara la nueva — sin parpadeo blanco entre pestañas.
-    startTransition(() => {
-      if (view === 'gallery' && data) {
-        setGalleryFilter(data)
-      } else {
-        setGalleryFilter(undefined)
-      }
-
-      if (view === 'contact' && data) {
-        setContactData(data)
-      } else {
-        setContactData(undefined)
-      }
-
-      setCurrentView(view as View)
-    })
-    // Scroll instantáneo: el suave animaba por encima de la vista nueva
-    // y se percibía como salto/parpadeo.
-    window.scrollTo({ top: 0 })
+    const path = publicPaths[view as keyof typeof publicPaths]
+    if (!path) return
+    const href = view === 'gallery'
+      ? galleryHref(typeof data === 'string' ? data : data?.filter, data?.projectId)
+      : '#' + path
+    // Guardamos el presupuesto en el historial de esta pestaña, nunca en la URL.
+    const state = view === 'contact' && data ? { contactData: data } : null
+    const history = window.history
+    if (window.location.hash === href) {
+      history.replaceState(state, '', href)
+    } else {
+      history.replaceState({ ...history.state, scrollY: window.scrollY }, '')
+      history.pushState(state, '', href)
+    }
+    startTransition(() => setRoute(readRoute()))
   }
+
+  useEffect(() => {
+    const sync = () => startTransition(() => setRoute(readRoute()))
+    window.addEventListener('popstate', sync)
+    window.addEventListener('hashchange', sync)
+    return () => {
+      window.removeEventListener('popstate', sync)
+      window.removeEventListener('hashchange', sync)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    if (route.view === 'admin') return
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    window.scrollTo({ top: route.scrollY ?? 0, behavior: 'instant' })
+    return () => { window.history.scrollRestoration = previous }
+  }, [route])
 
   const handleLogin = async (password: string) => {
     const success = await login(password)
     if (success) {
       toast.success('Sesión iniciada correctamente')
-      setCurrentView('admin')
+      setRoute({ view: 'admin' })
       window.history.replaceState(null, '', '/admin')
     } else {
       toast.error('Contraseña incorrecta')
@@ -79,17 +129,9 @@ function App() {
   const handleLogout = () => {
     logout()
     toast.success('Sesión cerrada')
-    setCurrentView('home')
+    setRoute({ view: 'home' })
     window.history.replaceState(null, '', '/')
   }
-
-  useEffect(() => {
-    const hash = window.location.hash.substring(1)
-    const path = window.location.pathname.replace(/\/+$/, '')
-    if (hash === 'admin' || path === '/admin') {
-      setCurrentView('admin')
-    }
-  }, [])
 
   // Modo cómodo: el admin se muestra con escala +12% (ver html.admin-zoom).
   useEffect(() => {
@@ -139,7 +181,7 @@ function App() {
           onViewChange={handleAdminViewChange}
           onLogout={handleLogout}
           onBackToSite={() => {
-            setCurrentView('home')
+            setRoute({ view: 'home' })
             window.history.replaceState(null, '', '/')
           }}
         >
@@ -169,12 +211,9 @@ function App() {
         {currentView === 'home' && (
           <>
             <Hero onNavigate={handleNavigation} />
-            <PhotoShowcase />
-            <Marquee />
-            <Services onNavigate={handleNavigation} />
-            <About />
             <TrabajosDestacados />
             <TemporadaExterior />
+            <Services onNavigate={handleNavigation} />
             <Testimonials />
             <Faq />
             <Contact />
@@ -193,7 +232,7 @@ function App() {
 
         {currentView === 'gallery' && (
           <div className="pt-20">
-            <Catalogo onNavigate={handleNavigation} />
+            <Catalogo onNavigate={handleNavigation} filter={route.filter} projectId={route.projectId} />
           </div>
         )}
 
@@ -205,7 +244,6 @@ function App() {
 
         <Footer onNavigate={handleNavigation} />
       </div>
-      <WhatsAppFab />
       <Toaster />
     </>
   )

@@ -150,7 +150,7 @@ doc.text('Armazones garantidos de por vida.', pageW / 2, footY - 2, { align: 'ce
 doc.setFont('helvetica', 'normal')
 doc.setFontSize(8)
 doc.setTextColor(...gray)
-doc.text('Pedro Cosío 2430, Montevideo · +598 99 251 310 · tapipocitos@gmail.com · @tapipocitos', pageW / 2, footY + 3, { align: 'center' })
+doc.text('Pedro Cosío 2380 bis, Montevideo, Uruguay · 099 264 854 · tapipocitos@gmail.com · @tapipocitos', pageW / 2, footY + 3, { align: 'center' })
 
 writeFileSync(out, Buffer.from(doc.output('arraybuffer')))
 console.log('OK', out)

@@ -36,7 +36,7 @@ function TestimonialCard({
         </div>
         <div
           className="flex gap-0.5"
-          aria-label={`Calificacion: ${testimonial.rating} de 5 estrellas`}
+          aria-label={`Calificación: ${testimonial.rating} de 5 estrellas`}
         >
           {Array.from({ length: testimonial.rating }).map((_, i) => (
             <Star key={i} size={13} weight="fill" className="text-[var(--brand-accent-soft)]" />
@@ -51,7 +51,8 @@ function TestimonialCard({
    citas grandes en serif crema — el contrapunto inmersivo de la home. */
 export function Testimonials() {
   const { testimonials } = useStore()
-  const displayTestimonials = testimonials.slice(0, 3)
+  const displayTestimonials = testimonials.filter(t => !String(t.id).startsWith('demo-')).slice(0, 3)
+  if (!displayTestimonials.length) return null
 
   return (
     <section className="relative py-24 md:py-32 px-6 bg-[#1A0F08] overflow-hidden film-grain">

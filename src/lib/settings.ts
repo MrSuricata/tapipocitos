@@ -14,10 +14,10 @@ export interface SiteSettings {
 
 export const SETTINGS_DEFAULTS: SiteSettings = {
   theme: 'cuero',
-  hero_title: 'El arte de tapizar,',
-  hero_accent: 'hecho a mano',
+  hero_title: 'Tapicería',
+  hero_accent: 'a tu medida.',
   hero_subtitle:
-    'Desde 1975, la familia Calistro transforma telas, cueros y espumas en piezas que cuentan historias. Retapizados, restauraciones y muebles a medida en Montevideo — con armazones garantidos de por vida.',
+    'Somos la familia Calistro. Hace tres generaciones que retapizamos muebles y hacemos sofás, respaldos y almohadones en nuestro taller.',
 }
 
 export const THEMES: Record<

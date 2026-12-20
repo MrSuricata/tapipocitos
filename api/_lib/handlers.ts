@@ -160,10 +160,10 @@ export function authHandler(env: Env, body: any): ApiResult {
 // todavía, GET devuelve los valores por defecto y el sitio sigue andando igual.
 const SETTINGS_DEFAULTS = {
   theme: 'cuero',
-  hero_title: 'El arte de tapizar,',
-  hero_accent: 'hecho a mano',
+  hero_title: 'Tapicería',
+  hero_accent: 'a tu medida.',
   hero_subtitle:
-    'Desde 1975, la familia Calistro transforma telas, cueros y espumas en piezas que cuentan historias. Retapizados, restauraciones y muebles a medida en Montevideo — con armazones garantidos de por vida.',
+    'Somos la familia Calistro. Hace tres generaciones que retapizamos muebles y hacemos sofás, respaldos y almohadones en nuestro taller.',
 }
 
 export async function settingsHandler(
@@ -177,6 +177,14 @@ export async function settingsHandler(
       const supabase = getAdminClient(env)
       const { data } = await supabase.from('settings').select('*').eq('id', 1).maybeSingle()
       if (data) {
+          // Algunas instalaciones guardaron la portada inicial en la tabla.
+          // Si se personalizó cualquier línea, se conserva el conjunto completo.
+          const portadaInicial = data.hero_title === 'El arte de tapizar,' &&
+            data.hero_accent === 'hecho a mano' &&
+            data.hero_subtitle === 'Desde 1975, la familia Calistro transforma telas, cueros y espumas en piezas que cuentan historias. Retapizados, restauraciones y muebles a medida en Montevideo — con armazones garantidos de por vida.'
+          if (portadaInicial) {
+            return { status: 200, body: { ...SETTINGS_DEFAULTS, theme: data.theme || SETTINGS_DEFAULTS.theme } }
+          }
         return {
           status: 200,
           body: {

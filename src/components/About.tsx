@@ -1,3 +1,4 @@
+import { TALLER } from '@/lib/taller'
 import { motion } from 'framer-motion'
 import { Card } from '@/components/ui/card'
 import { SafeImage } from '@/components/SafeImage'
@@ -157,7 +158,7 @@ export function About() {
     {
       year: '1975',
       event:
-        'Pablo Calistro abre el primer taller TAPIPOCITOS en Gestido y Obligado, en plena Pocitos. Empieza tapizando solo, con las técnicas aprendidas en años de oficio.',
+        'Pablo Calistro abre el primer taller TAPIPOCITOS en Gestido y Obligado, en Pocitos. Empieza tapizando solo, con las técnicas aprendidas en años de oficio.',
     },
     {
       year: '1990',
@@ -177,7 +178,7 @@ export function About() {
     {
       year: 'Hoy',
       event:
-        'Después de muchos años en Pocitos compraron una casa en Malvín Norte y la convirtieron en taller. Leonardo dirige TAPIPOCITOS con la misma dedicación de siempre.',
+        `Leonardo dirige el taller familiar en ${TALLER.ubicacion}.`,
     },
   ]
 
@@ -200,7 +201,7 @@ export function About() {
             className="text-4xl md:text-6xl font-bold mb-2 tracking-tight"
             style={{ color: DESIGN_TOKENS.colors.title }}
           >
-            Nuestra <span className="text-gradient-warm">Historia</span>
+            Nuestra <span className="text-gradient-warm">historia</span>
           </h2>
           <NeedleThreadOrnament />
           <p
@@ -240,7 +241,7 @@ export function About() {
             >
               <p>
                 Todo empezó en 1975, cuando Pablo Calistro abrió su primer taller
-                en Gestido y Obligado, en plena Pocitos. Más de 50.000 muebles
+                en Gestido y Obligado, en Pocitos. Más de 50.000 muebles
                 después, TAPIPOCITOS sigue siendo una historia de familia, oficio
                 y barrio.
               </p>
@@ -252,9 +253,17 @@ export function About() {
                 codo a codo.
               </p>
               <p>
-                Después de muchos años de mudanzas siempre dentro de Pocitos,
-                compraron una casa en Malvín Norte y la convirtieron en taller.
-                Es el lugar donde funcionan hoy — más espacio, la misma esencia.
+                Después de varias mudanzas dentro de Pocitos, la familia
+                convirtió una casa en el taller donde trabaja hoy. Nos encontrás en{' '}
+                <a
+                  href={TALLER.mapa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-current underline-offset-4 hover:text-[#88411e]"
+                >
+                  {TALLER.ubicacion}
+                  <span className="sr-only"> (abrir en Google Maps)</span>
+                </a>.
               </p>
               <p className="italic border-l-4 border-accent pl-4 py-1">
                 No somos una fábrica. Somos una familia que tapiza con amor.

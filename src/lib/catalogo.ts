@@ -1,3 +1,4 @@
+import { TALLER } from '@/lib/taller'
 // Catálogo de trabajos — contenido curado con fotos reales del taller.
 // Vive en el código (no en Supabase) para que el catálogo nunca quede vacío
 // aunque la base se pause. Los trabajos que se carguen desde Admin → Trabajos
@@ -61,7 +62,7 @@ export const CATALOGO: CatalogoTrabajo[] = [
     tituloItalica: 'con faldón',
     categoria: 'Sofás',
     texto:
-      'Tres cuerpos con faldón hasta el piso y almohadones claros a juego. Un clásico que vuelve a estar en tendencia.',
+      'Tres cuerpos y un faldón que llega hasta el piso. Los almohadones a rayas retoman el verde del tapizado y el vivo claro dibuja cada borde.',
     detalles: [
       { label: 'Trabajo', valor: 'Retapizado' },
       { label: 'Color', valor: 'Verde salvia' },
@@ -116,7 +117,7 @@ export const CATALOGO: CatalogoTrabajo[] = [
     tituloItalica: 'a medida',
     categoria: 'Proyectos especiales',
     texto:
-      'Banco-baúl con asiento tapizado en rayas, pensado junto al perchero para el hall de entrada. No todo son sillones: si se puede tapizar, lo diseñamos.',
+      'En esta entrada, el asiento del banco hace de tapa del baúl. Lo tapizamos con una tela a rayas y un vivo oscuro que recorre todo el borde.',
     detalles: [
       { label: 'Trabajo', valor: 'Diseño y tapizado' },
       { label: 'Asiento', valor: 'Rayado, con vivo' },
@@ -134,14 +135,79 @@ export const CATALOGO: CatalogoTrabajo[] = [
     tituloItalica: 'no se ve',
     categoria: 'Desde el taller',
     texto:
-      'Antes de la tela está la estructura. La revisamos y la reforzamos primero, porque es lo que hace que un sillón dure otra generación.',
+      'Al abrir el asiento revisamos la estructura. Si hace falta, reforzamos la base antes de colocar el relleno y la tela.',
     detalles: [
-      { label: 'Taller', valor: 'Pocitos, Montevideo' },
+      { label: 'Taller', valor: TALLER.ubicacion },
       { label: 'Oficio', valor: 'Tres generaciones' },
     ],
     fotos: [
       { src: F + 'chesterfield-amarillo-estructura.jpg', alt: 'Chesterfield con la estructura a la vista' },
       { src: F + 'taller-tachas.jpg', alt: 'Tachas y herramientas en el banco del taller' },
+    ],
+  },
+  {
+    id: 'banquetas-punta-del-este',
+    titulo: 'Banqueta curva',
+    tituloItalica: 'en Punta del Este',
+    categoria: 'Proyectos especiales',
+    texto: 'El asiento color suela recorre toda la curva. En el respaldo, tres franjas terracota siguen el mismo giro y envuelven la mesa. Así se ve la pieza en el taller y en el salón.',
+    detalles: [
+      {label:'Forma',valor:'Semicircular'},
+      {label:'Detalle',valor:'Respaldo en franjas'},
+    ],
+    fotos: [
+      {src:F+'curvo-pde-taller.jpg',alt:'Encuentro del asiento color suela y el respaldo terracota en el taller'},
+      {src:F+'curvo-pde-salon.jpg',alt:'Banqueta curva instalada en el salón de Punta del Este'},
+    ],
+  },
+  {
+    id: 'banco-curvo',
+    titulo: 'Un banco',
+    tituloItalica: 'que dobla la esquina',
+    categoria: 'Almohadones',
+    texto: 'En los tramos rectos bastan el largo y el fondo. Para el rincón hay que copiar la curva del banco. Acá dividimos el asiento verde en piezas que se pueden levantar por separado.',
+    detalles: [
+      {label:'Trabajo',valor:'Asientos a medida'},
+      {label:'Base',valor:'Banco de madera'},
+    ],
+    fotos: [
+      {src:F+'banco-verde-curvo.jpg',alt:'Banqueta de madera en L con asientos verdes a medida'},
+      {src:F+'banco-verde-curvo-detalle.jpg',alt:'Unión de los almohadones en la curva del banco'},
+    ],
+  },
+  {
+    id: 'esquinero',
+    titulo: '¿Puf suelto',
+    tituloItalica: 'o chaise longue?',
+    categoria: 'Sofás',
+    texto: 'En el primer living, el puf sirve para apoyar los pies o sumar otro asiento. En el segundo, la chaise longue deja un rincón fijo para recostarse. La clave es cuánto espacio te queda para pasar.',
+    detalles: [{label:'Formato',valor:'Esquineros'},{label:'Opciones',valor:'Puf o chaise longue'}],
+    fotos: [
+      {src:'/fotos/sofas/sofa-esquinero-beige-ottoman-hogar.jpg',alt:'Esquinero beige con puf independiente'},
+      {src:'/fotos/sofas/sofa-esquinero-gris-hogar-living.jpg',alt:'Esquinero gris con chaise longue en el living'},
+      {src:'/fotos/sofas/sofa-esquinero-gris-hogar-detalle.jpg',alt:'Detalle del tapizado del esquinero'},
+    ],
+  },
+  {
+    id: 'respaldo-paneles',
+    titulo: 'Respaldo',
+    tituloItalica: 'de pared a pared',
+    categoria: 'Proyectos especiales',
+    texto: 'Los paneles verticales marcan un ritmo en la pared del dormitorio. El tapizado dorado continúa a los dos lados de la cama, por detrás de las lámparas.',
+    detalles: [{label:'Formato',valor:'A medida'},{label:'Detalle',valor:'Paneles verticales'}],
+    fotos: [{src:F+'respaldo-paneles-dorado.jpg',alt:'Respaldo dorado de paneles verticales entre dos lámparas'}],
+  },
+  {
+    id: 'montevideo-shopping',
+    titulo: 'Un banco circular',
+    tituloItalica: 'en Montevideo Shopping',
+    categoria: 'Proyectos especiales',
+    texto: 'Una misma pieza repetida en distintos colores forma un círculo. El respaldo queda hacia el centro para que cada persona pueda sentarse mirando hacia afuera.',
+    detalles: [{label:'Uso',valor:'Espacio comercial'},{label:'Formato',valor:'Modular'}],
+    fotos: [
+      {src:F+'shopping-redondo.jpg',alt:'Banco circular en tonos naranja, mostaza y verde'},
+      {src:F+'shopping-redondo-taller.jpg',alt:'Módulos tapizados en el taller'},
+      {src:F+'shopping-redondo-arriba.jpg',alt:'Vista superior del encuentro de los módulos'},
     ],
   },
 ]

@@ -9,6 +9,7 @@ import { CartProvider } from './lib/cart.tsx'
 import "./main.css"
 import "./styles/theme.css"
 import "./index.css"
+import "./styles/taller.css"
 
 createRoot(document.getElementById('root')!).render(
   <ErrorBoundary FallbackComponent={ErrorFallback}>

@@ -1,3 +1,4 @@
+import { TALLER } from '@/lib/taller'
 import { useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -279,7 +280,7 @@ export function AdminInvoice() {
       doc.setFontSize(8)
       doc.setTextColor(...gray)
       doc.text(
-        'Pedro Cosío 2430, Montevideo · +598 99 251 310 · tapipocitos@gmail.com · @tapipocitos',
+        `${TALLER.ubicacion} · ${TALLER.telefono} · ${TALLER.email} · @tapipocitos`,
         pageW / 2,
         footY + 3,
         { align: 'center' }

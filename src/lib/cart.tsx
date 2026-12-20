@@ -1,3 +1,4 @@
+import { whatsapp } from '@/lib/taller'
 import {
   createContext,
   useContext,
@@ -103,18 +104,16 @@ export function useCart() {
   return ctx
 }
 
-const WHATSAPP_NUMBER = '59899251310'
-
 // Builds a WhatsApp link with the cart contents formatted as a quote request.
 export function buildWhatsappQuoteLink(items: CartItem[]): string {
   const lines = [
-    '¡Hola TAPIPOCITOS! Quiero pedir un presupuesto por estos productos:',
+    'Hola, Tapipocitos. Me gustaría pedir presupuesto para estos productos.',
     '',
     ...items.map((it, i) => `${i + 1}. ${it.name}${it.category ? ` (${it.category})` : ''}`),
     '',
-    '¿Me pasan info y precio? ¡Gracias!',
+    '¿Me pasan las opciones y el precio? Gracias.',
   ]
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`
+  return whatsapp(lines.join('\n'))
 }
 
 // Plain-text summary used to pre-fill the contact form message.
@@ -129,8 +128,8 @@ export function buildQuoteMessage(items: CartItem[]): string {
 
 // WhatsApp link to consult about a single product.
 export function buildWhatsappConsultLink(item: CartItem): string {
-  const text = `¡Hola TAPIPOCITOS! Quiero consultar por: ${item.name}${
+  const text = `Hola, Tapipocitos. Quiero consultar por ${item.name}${
     item.category ? ` (${item.category})` : ''
-  }. ¿Me pasan info y precio? ¡Gracias!`
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+  }. ¿Me pasan las opciones y el precio? Gracias.`
+  return whatsapp(text)
 }
